@@ -2551,4 +2551,10 @@ sing-box 文档关于 [domain_suffix 行为更新](https://sing-box.sagernet.org
 
 ## 项目 Star 数增长趋势
 
-[![Stargazers over time](https://starchart.cc/QuixoticHeart/rule-set.svg?variant=adaptive)](https://starchart.cc/QuixoticHeart/rule-set)
+<a href="https://www.star-history.com/?repos=quixoticheart%2Frule-set&type=date&legend=bottom-right">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=quixoticheart/rule-set&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=quixoticheart/rule-set&type=date&legend=top-left" />
+   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=quixoticheart/rule-set&type=date&legend=top-left" />
+ </picture>
+</a>
