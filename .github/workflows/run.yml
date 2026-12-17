@@ -17,7 +17,6 @@ jobs:
           echo "update_version=$(date -d '+8 hours' +%Y-%m-%d)" >> ${GITHUB_ENV}
           echo "mihomo_domains=meta-rules/geo/geosite/classical" >> ${GITHUB_ENV}
           echo "mihomo_ipcidr=meta-rules/geo/geoip/classical" >> ${GITHUB_ENV}
-          echo "bm7_surge=bm7-rules/rule/Surge" >> ${GITHUB_ENV}
         shell: bash
 
       - name: Checkout Repo
@@ -32,15 +31,6 @@ jobs:
           sparse-checkout: |
             geo/geosite/classical
             geo/geoip/classical
-
-      - name: Checkout "blackmatrix7/ios_rule_script"
-        uses: actions/checkout@v7
-        with:
-          repository: "blackmatrix7/ios_rule_script"
-          ref: master
-          path: "bm7-rules"
-          sparse-checkout: |
-            rule/Surge
 
       - name: Checkout "Loyalsoldier/geoip"
         uses: actions/checkout@v7
@@ -123,27 +113,6 @@ jobs:
 
       - name: Download surge ruleset
         run: |
-          surge_lists=('AppleProxy' 'Download' 'OneDrive' 'Microsoft' 'GitHub' 'GitLab' 'Gitee' 'GitBook' 'Amazon' 'eBay' 'Shopee' 'Shopify' 'PayPal' 'Crypto' 'Cryptocurrency' 'SteamCN' 'Game' 'Reddit' 'Discord' 'Whatsapp' 'Line' 'Threads' 'Instagram' 'Facebook' 'Twitter' 'TikTok' 'BiliBili' 'GoogleFCM' 'YouTube' 'Google' 'Spotify' 'Twitch' 'Bahamut' 'HBO' 'Disney' 'PrimeVideo' 'Netflix' 'Hulu' 'Abema' 'DMM' 'Niconico' 'AppleTV' 'DAZN' 'myTVSUPER' 'Speedtest' 'Lan' 'NGA' 'XiaoHongShu' 'Weibo' 'Zhihu' 'DouBan' 'Coolapk' 'DouYin')
-
-          for list in "${surge_lists[@]}"; do
-              cp "${bm7_surge}/${list}/${list}.list" "download/surge/${list}.list"
-          done
-
-          surge_game_lists=('GameDownloadCN' 'GameDownload')
-
-          for list in "${surge_game_lists[@]}"; do
-              cp "${bm7_surge}/Game/${list}/${list}.list" "download/surge/${list}.list"
-          done
-
-          surge_all_src_names=('Apple' 'Proxy' 'Global')
-          surge_all_dst_names=('Apple' 'GFW' 'Proxy')
-
-          for i in "${!surge_all_dst_names[@]}"; do
-              src_file="${bm7_surge}/${surge_all_src_names[i]}/${surge_all_src_names[i]}_All.list"
-              dst_file="download/surge/${surge_all_dst_names[i]}.list"
-              cp "$src_file" "$dst_file"
-          done
-
           files=(
               'Apple-Proxy.list https://github.com/Elysian-Realme/FuGfConfig/raw/refs/heads/main/ConfigFile/Loon/Apple/no-cn-cdn-domain.list'
               'Global.list https://github.com/SukkaW/Surge/raw/refs/heads/master/Source/non_ip/global.conf'
@@ -253,30 +222,21 @@ jobs:
 
       - name: Copy single files
         run: |
-          cp 'download/meta/microsoft@cn.list' 'meta/microsoft-cn.list'
-          cp 'download/meta/tld-!cn.list' 'meta/tld-proxy.list'
-          cp 'download/special/cn-cidr.list' 'meta/cncidr.list'
-          cp 'custom/apns.list' 'meta/apns.list'
-
-      - name: Merge files
-        run: |
-          src1_dir="download/meta"
-          src2_dir="download/surge"
+          src_dir="download/meta"
           dst_dir="meta"
 
-          src1_names=('talkatone' 'onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tvplus' 'dazn' 'mytvsuper' 'douyin' 'private')
+          src_names=('onedrive' 'microsoft@cn' 'paypal' 'category-forums' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tvplus' 'dazn' 'mytvsuper' 'douyin' 'tld-!cn' 'private')
 
-          src2_names=('Talkatone' 'OneDrive' 'PayPal' 'BiliBili' 'GoogleFCM' 'YouTube' 'Google' 'Spotify' 'Twitch' 'Bahamut' 'HBO' 'Disney' 'PrimeVideo' 'Netflix' 'Hulu' 'Abema' 'DMM' 'Niconico' 'AppleTV' 'DAZN' 'myTVSUPER' 'DouYin' 'Lan')
-
-          dst_names=('talkatone' 'onedrive' 'paypal' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tv' 'dazn' 'mytvsuper' 'douyin' 'private')
+          dst_names=('onedrive' 'microsoft-cn' 'paypal' 'forum' 'bilibili' 'googlefcm' 'youtube' 'google' 'spotify' 'twitch' 'bahamut' 'hbo' 'disney' 'primevideo' 'netflix' 'hulu' 'abema' 'dmm' 'niconico' 'apple-tv' 'dazn' 'mytvsuper' 'douyin' 'tld-proxy' 'private')
 
           for i in "${!dst_names[@]}"; do
-              src1_file="$src1_dir/${src1_names[i]}.list"
-              src2_file="$src2_dir/${src2_names[i]}.list"
+              src_file="$src_dir/${src_names[i]}.list"
               dst_file="$dst_dir/${dst_names[i]}.list"
-
-              cat "$src1_file" "$src2_file" > "$dst_file"
+              cp "$src_file" "$dst_file"
           done
+
+          cp 'download/special/cn-cidr.list' 'meta/cncidr.list'
+          cp 'custom/apns.list' 'meta/apns.list'
 
       - name: Merge httpdns file
         run: |
@@ -325,7 +285,6 @@ jobs:
           cat 'custom/apple-intelligence.list' \
               'download/meta/apple-intelligence.list' \
               'download/surge/Apple-Proxy.list' \
-              'download/surge/AppleProxy.list' \
           > meta/apple-proxy.list
 
       - name: Merge apple-cn file
@@ -339,14 +298,12 @@ jobs:
           cat 'custom/apple.list' \
               'meta/apple-proxy.list' \
               'download/meta/apple.list' \
-              'download/surge/Apple.list' \
           > meta/apple.list
 
       - name: Merge microsoft file
         run: |
           cat 'custom/microsoft.list' \
               'download/meta/microsoft.list' \
-              'download/surge/Microsoft.list' \
           > meta/microsoft.list
 
       - name: Merge games-cn file
@@ -354,8 +311,6 @@ jobs:
           cat 'download/meta/category-game-accelerator-cn.list' \
               'download/meta/category-game-platforms-download@cn.list' \
               'download/meta/category-games@cn.list' \
-              'download/surge/SteamCN.list' \
-              'download/surge/GameDownloadCN.list' \
           > meta/games-cn.list
 
       - name: Merge games file
@@ -364,17 +319,11 @@ jobs:
               'download/meta/category-game-platforms-download.list' \
               'download/meta/category-games-!cn.list' \
               'download/meta/Game.list' \
-              'download/surge/Game.list' \
-              'download/surge/GameDownload.list' \
           > meta/games.list
 
       - name: Merge gits file
         run: |
-          cat 'download/surge/GitHub.list' \
-              'download/surge/GitLab.list' \
-              'download/surge/Gitee.list' \
-              'download/surge/GitBook.list' \
-              'download/meta/github.list' \
+          cat 'download/meta/github.list' \
               'download/meta/gitlab.list' \
               'download/meta/gitee.list' \
               'download/meta/gitbook.list' \
@@ -392,11 +341,7 @@ jobs:
 
       - name: Merge ecommerce file
         run: |
-          cat 'download/surge/Amazon.list' \
-              'download/surge/eBay.list' \
-              'download/surge/Shopee.list' \
-              'download/surge/Shopify.list' \
-              'download/meta/category-ecommerce.list' \
+          cat 'download/meta/category-ecommerce.list' \
               'download/meta/amazon.list' \
               'download/meta/shopify.list' \
               | \
@@ -406,22 +351,20 @@ jobs:
       - name: Merge crypto file
         run: |
           cat 'custom/crypto.list' \
-              'download/surge/Crypto.list' \
-              'download/surge/Cryptocurrency.list' \
               'download/meta/crypto.list' \
               'download/meta/category-cryptocurrency.list' \
               'download/meta/wise.list' \
           > meta/crypto.list
 
+      - name: Merge talkatone file
+        run: |
+          cat 'download/meta/talkatone.list' \
+              'download/surge/Talkatone.list' \
+          > meta/talkatone.list
+
       - name: Merge socialmedia-cn file
         run: |
-          cat 'download/surge/NGA.list' \
-              'download/surge/XiaoHongShu.list' \
-              'download/surge/Weibo.list' \
-              'download/surge/Zhihu.list' \
-              'download/surge/DouBan.list' \
-              'download/surge/Coolapk.list' \
-              'download/meta/nga.list' \
+          cat 'download/meta/nga.list' \
               'download/meta/xiaohongshu.list' \
               'download/meta/sina.list' \
               'download/meta/zhihu.list' \
@@ -432,13 +375,6 @@ jobs:
       - name: Merge socialmedia file
         run: |
           cat 'custom/telegram.list' \
-              'download/surge/Discord.list' \
-              'download/surge/Whatsapp.list' \
-              'download/surge/Line.list' \
-              'download/surge/Threads.list' \
-              'download/surge/Instagram.list' \
-              'download/surge/Facebook.list' \
-              'download/surge/Twitter.list' \
               'download/meta/discord.list' \
               'download/meta/whatsapp.list' \
               'download/meta/line.list' \
@@ -449,16 +385,9 @@ jobs:
 
       - name: Merge tiktok file
         run: |
-          cat 'download/surge/TikTok.list' \
-              'download/meta/tiktok.list' \
+          cat 'download/meta/tiktok.list' \
               'download/special/tiktok-host.list' \
           > meta/tiktok.list
-
-      - name: Merge forum file
-        run: |
-          cat 'download/surge/Reddit.list' \
-              'download/meta/category-forums.list' \
-          > meta/forum.list
 
       - name: Merge speedtest file
         run: |
@@ -467,7 +396,6 @@ jobs:
               'download/meta/category-speedtest.list' \
               'download/meta/SpeedTest.list' \
               'download/meta/test-ipv6.list' \
-              'download/surge/Speedtest.list' \
               | \
               grep -vxF -f 'download/meta/test-ipv6@cn.list' -f 'download/meta/category-speedtest@cn.list' \
           > meta/speedtest.list
@@ -476,7 +404,6 @@ jobs:
         run: |
           cat 'download/meta/category-anticensorship.list' \
               'download/meta/gfw.list' \
-              'download/surge/GFW.list' \
           > meta/gfw.list
 
       - name: Merge proxy file
@@ -485,7 +412,6 @@ jobs:
               'meta/tiktok.list' \
               'meta/gfw.list' \
               'download/surge/Global.list' \
-              'download/surge/Proxy.list' \
               'download/special/proxy-data.list' \
               'custom/proxy.list' \
               | \
@@ -501,7 +427,6 @@ jobs:
               'download/meta/category-public-tracker.list' \
               'download/meta/tracker.list' \
               'download/meta/category-pt.list' \
-              'download/surge/Download.list' \
               | \
               grep -vxF -f 'download/meta/category-pt@!cn.list' \
           > meta/dmca.list
