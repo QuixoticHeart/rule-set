@@ -81,7 +81,7 @@ jobs:
               cp "${mihomo_domains}/${list}.list" "download/meta/${list}.list"
           done
 
-          ipcidr_lists=('cloudflare' 'facebook' 'telegram' 'twitter' 'google' 'netflix' 'private')
+          ipcidr_lists=('cloudflare' 'facebook' 'twitter' 'telegram' 'google' 'netflix' 'private')
 
           for list in "${ipcidr_lists[@]}"; do
               echo >> "download/meta/${list}.list"
@@ -383,6 +383,8 @@ jobs:
       - name: Merge socialmedia file
         run: |
           cat 'meta/telegram.list' \
+              'download/meta/facebook.list' \
+              'download/meta/twitter.list' \
               'download/meta/discord.list' \
               'download/meta/whatsapp.list' \
               'download/meta/line.list' \
