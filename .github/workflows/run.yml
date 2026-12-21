@@ -374,13 +374,18 @@ jobs:
               'download/meta/coolapk.list' \
           > meta/socialmedia-cn.list
 
-      - name: Merge socialmedia file
+      - name: Merge telegram file
         run: |
           cat 'custom/telegram.list' \
+              'download/meta/telegram.list' \
+          > meta/telegram.list
+
+      - name: Merge socialmedia file
+        run: |
+          cat 'meta/telegram.list' \
               'download/meta/discord.list' \
               'download/meta/whatsapp.list' \
               'download/meta/line.list' \
-              'download/meta/telegram.list' \
               'download/meta/signal.list' \
               'download/meta/category-social-media-!cn.list' \
           > meta/socialmedia.list
