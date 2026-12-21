@@ -189,6 +189,13 @@ singbox/
       </td>
     </tr>
     <tr>
+      <td><code>cloudflare</code></td>
+      <td> Cloudflare 服务
+      <br> 规则源:
+      <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
+      </td>
+    </tr>
+    <tr>
       <td><code>cn</code></td>
       <td>中国大陆域名
       <br> 不包含跨国网络服务提供商(如 Microsoft Apple 等)在中国大陆可直连的域名
@@ -272,7 +279,15 @@ singbox/
       <a href="https://github.com/vernesong/OpenClash">@vernesong/OpenClash</a>
       </td>
     </tr>
-        <tr>
+    <tr>
+      <td><code>finance</code></td>
+      <td> 金融服务
+      <br> 包括海外银行、证券交易、投资理财、跨境支付和金融科技平台
+      <br> 规则源:
+      <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
+      </td>
+    </tr>
+    <tr>
       <td><code>forum</code></td>
       <td>国外常见论坛平台
       <br> 包括 Reddit，V2EX，Quora，PTT，4chan 等
@@ -453,6 +468,13 @@ singbox/
       <br> 规则源:
       <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
       <a href="https://github.com/LOWERTOP/Shadowrocket-First">@LOWERTOP/Shadowrocket-First</a>
+      </td>
+    </tr>
+    <tr>
+      <td><code>telegram</code></td>
+      <td> Telegram 即时通讯工具
+      <br> 规则源:
+      <a href="https://github.com/MetaCubeX/meta-rules-dat">@MetaCubeX/meta-rules-dat</a>
       </td>
     </tr>
     <tr>
@@ -645,6 +667,15 @@ singbox/
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/cdn.list">[Stash] cdn</a></td>
     </tr>
     <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/surge/cloudflare.list">[surge] cloudflare</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/loon/cloudflare.list">[Loon] cloudflare</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/shadowrocket/cloudflare.list">[ShadowRocket] cloudflare</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/quantumultx/cloudflare.list">[QuantumultX] cloudflare</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/egern/cloudflare.yaml">[Egern] cloudflare</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/cloudflare.list">[Meta] cloudflare</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/cloudflare.list">[Stash] cloudflare</a></td>
+    </tr>
+    <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/surge/cn.list">[surge] cn</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/loon/cn.list">[Loon] cn</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/shadowrocket/cn.list">[ShadowRocket] cn</a></td>
@@ -733,6 +764,15 @@ singbox/
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/egern/ecommerce.yaml">[Egern] ecommerce</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ecommerce.list">[Meta] ecommerce</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ecommerce.list">[Stash] ecommerce</a></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/surge/finance.list">[surge] finance</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/loon/finance.list">[Loon] finance</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/shadowrocket/finance.list">[ShadowRocket] finance</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/quantumultx/finance.list">[QuantumultX] finance</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/egern/finance.yaml">[Egern] finance</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/finance.list">[Meta] finance</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/finance.list">[Stash] finance</a></td>
     </tr>
     <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/surge/forum.list">[surge] forum</a></td>
@@ -978,6 +1018,15 @@ singbox/
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/talkatone.list">[Stash] talkatone</a></td>
     </tr>
     <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/surge/telegram.list">[surge] telegram</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/loon/telegram.list">[Loon] telegram</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/shadowrocket/telegram.list">[ShadowRocket] telegram</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/quantumultx/telegram.list">[QuantumultX] telegram</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/egern/telegram.yaml">[Egern] telegram</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/telegram.list">[Meta] telegram</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/telegram.list">[Stash] telegram</a></td>
+    </tr>
+    <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/surge/tiktok.list">[surge] tiktok</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/loon/tiktok.list">[Loon] tiktok</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/shadowrocket/tiktok.list">[ShadowRocket] tiktok</a></td>
@@ -1145,6 +1194,18 @@ singbox/
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/classical/cdn.list">[stash/classical] cdn(text)</a></td>
     </tr>
     <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/cloudflare.mrs">[meta/domain] cloudflare(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/cloudflare.list">[meta/domain] cloudflare(text)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ipcidr/cloudflare.mrs">[meta/ipcidr] cloudflare(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ipcidr/cloudflare.list">[meta/ipcidr] cloudflare(text)</a></td>
+        <td></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/cloudflare.mrs">[stash/domain] cloudflare(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/cloudflare.list">[stash/domain] cloudflare(text)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ipcidr/cloudflare.mrs">[stash/ipcidr] cloudflare(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ipcidr/cloudflare.list">[stash/ipcidr] cloudflare(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/cn.mrs">[meta/domain] cn(mrs)</a><br><br>
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/cn.list">[meta/domain] cn(text)</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ipcidr/cn.mrs">[meta/ipcidr] cn(mrs)</a><br><br>
@@ -1230,6 +1291,16 @@ singbox/
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/ecommerce.list">[stash/domain] ecommerce(text)</a></td>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ipcidr/ecommerce.mrs">[stash/ipcidr] ecommerce(mrs)</a><br><br>
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ipcidr/ecommerce.list">[stash/ipcidr] ecommerce(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/finance.mrs">[meta/domain] finance(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/finance.list">[meta/domain] finance(text)</a></td>
+        <td></td>
+        <td></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/finance.mrs">[stash/domain] finance(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/finance.list">[stash/domain] finance(text)</a></td>
+        <td></td>
         <td></td>
     </tr>
     <tr>
@@ -1529,6 +1600,18 @@ singbox/
         <td></td>
     </tr>
     <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/telegram.mrs">[meta/domain] telegram(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/telegram.list">[meta/domain] telegram(text)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ipcidr/telegram.mrs">[meta/ipcidr] telegram(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/ipcidr/telegram.list">[meta/ipcidr] telegram(text)</a></td>
+        <td></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/telegram.mrs">[stash/domain] telegram(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/domain/telegram.list">[stash/domain] telegram(text)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ipcidr/telegram.mrs">[stash/ipcidr] telegram(mrs)</a><br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/stash/ipcidr/telegram.list">[stash/ipcidr] telegram(text)</a></td>
+        <td></td>
+    </tr>
+    <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/tiktok.mrs">[meta/domain] tiktok(mrs)</a><br><br>
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/meta/domain/tiktok.list">[meta/domain] tiktok(text)</a></td>
         <td></td>
@@ -1785,6 +1868,23 @@ sing-box 文档关于 [domain_suffix 行为更新](https://sing-box.sagernet.org
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/cdn.json">[singbox/v5] cdn(json)</a></td>
     </tr>
     <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/cloudflare.srs">[singbox/v1] cloudflare(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/cloudflare.json">[singbox/v1] cloudflare(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/cloudflare.srs">[singbox/v2] cloudflare(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/cloudflare.json">[singbox/v2] cloudflare(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/cloudflare.srs">[singbox/v3] cloudflare(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/cloudflare.json">[singbox/v3] cloudflare(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version4/cloudflare.srs">[singbox/v4] cloudflare(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version4/cloudflare.json">[singbox/v4] cloudflare(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/cloudflare.srs">[singbox/v5] cloudflare(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/cloudflare.json">[singbox/v5] cloudflare(json)</a></td>
+    </tr>
+    <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/cn.srs">[singbox/v1] cn(srs)</a>
         <br><br>
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/cn.json">[singbox/v1] cn(json)</a></td>
@@ -1953,6 +2053,23 @@ sing-box 文档关于 [domain_suffix 行为更新](https://sing-box.sagernet.org
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/fake-ip-filter.srs">[singbox/v5] fake-ip-filter(srs)</a>
         <br><br>
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/fake-ip-filter.json">[singbox/v5] fake-ip-filter(json)</a></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/finance.srs">[singbox/v1] finance(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/finance.json">[singbox/v1] finance(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/finance.srs">[singbox/v2] finance(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/finance.json">[singbox/v2] finance(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/finance.srs">[singbox/v3] finance(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/finance.json">[singbox/v3] finance(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version4/finance.srs">[singbox/v4] finance(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version4/finance.json">[singbox/v4] finance(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/finance.srs">[singbox/v5] finance(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/finance.json">[singbox/v5] finance(json)</a></td>
     </tr>
     <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/forum.srs">[singbox/v1] forum(srs)</a>
@@ -2412,6 +2529,23 @@ sing-box 文档关于 [domain_suffix 行为更新](https://sing-box.sagernet.org
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/talkatone.srs">[singbox/v5] talkatone(srs)</a>
         <br><br>
         <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/talkatone.json">[singbox/v5] talkatone(json)</a></td>
+    </tr>
+    <tr>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/telegram.srs">[singbox/v1] telegram(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/telegram.json">[singbox/v1] telegram(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/telegram.srs">[singbox/v2] telegram(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version2/telegram.json">[singbox/v2] telegram(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/telegram.srs">[singbox/v3] telegram(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version3/telegram.json">[singbox/v3] telegram(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version4/telegram.srs">[singbox/v4] telegram(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version4/telegram.json">[singbox/v4] telegram(json)</a></td>
+        <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/telegram.srs">[singbox/v5] telegram(srs)</a>
+        <br><br>
+        <a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version5/telegram.json">[singbox/v5] telegram(json)</a></td>
     </tr>
     <tr>
         <td><a href="https://github.com/QuixoticHeart/rule-set/raw/refs/heads/ruleset/singbox/version1/tiktok.srs">[singbox/v1] tiktok(srs)</a>
