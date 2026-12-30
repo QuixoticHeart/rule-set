@@ -150,7 +150,7 @@ jobs:
               'apple-china.list https://github.com/felixonmars/dnsmasq-china-list/raw/refs/heads/master/apple.china.conf'
               'accelerated-china.list https://github.com/felixonmars/dnsmasq-china-list/raw/refs/heads/master/accelerated-domains.china.conf'
               'applications-classical-yaml.list https://github.com/Loyalsoldier/clash-rules/raw/refs/heads/release/applications.txt'
-              'proxy-data.list https://github.com/Loyalsoldier/v2ray-rules-dat/raw/refs/heads/release/proxy-list.txt'
+              'proxy-v2ray.list https://github.com/Loyalsoldier/v2ray-rules-dat/raw/refs/heads/release/proxy-list.txt'
               'tiktok-host.list https://github.com/jmdugan/blocklists/raw/refs/heads/master/corporations/tiktok/all'
               'XIU2-trackers.list https://github.com/XIU2/TrackersListCollection/raw/refs/heads/master/all.txt'
               'ngosang-trackers.list https://github.com/ngosang/trackerslist/raw/refs/heads/master/trackers_all.txt'
@@ -187,11 +187,24 @@ jobs:
               awk '!/^payload/ { sub(/^\s*-\s*/, "", $0); print }' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
-          for file in download/special/*-data.list; do
+          for file in download/special/*-v2ray.list; do
               awk '
-                  /^full:/   { sub(/^full:/, "DOMAIN,"); print; next }
-                  /^regexp:/ { sub(/^regexp:/, "DOMAIN-REGEX,"); print; next }
-                  /^\w/ { print "DOMAIN-SUFFIX," $0 }
+                /^full:/ {
+                    sub(/^full:/, "DOMAIN,")
+                    sub(/:.*/, "")
+                    print
+                    next
+                }
+                /^regexp:/ {
+                    sub(/^regexp:/, "DOMAIN-REGEX,")
+                    sub(/:.*/, "")
+                    print
+                    next
+                }
+                /^\w/ {
+                    sub(/:.*/, "")
+                    print "DOMAIN-SUFFIX," $0
+                }
               ' "$file" > tmp.list && mv tmp.list "${file}"
           done
 
@@ -421,7 +434,7 @@ jobs:
               'meta/tiktok.list' \
               'meta/gfw.list' \
               'download/surge/Global.list' \
-              'download/special/proxy-data.list' \
+              'download/special/proxy-v2ray.list' \
               'custom/proxy.list' \
               | \
               grep -vxF -f 'meta/tld-proxy.list' -f 'meta/adrules.list' \
